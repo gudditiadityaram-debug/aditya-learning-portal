@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aditya.in | Student Learning Portal</title>
+  <style>
+    :root { --navy:#071426; --panel:#102b4c; --cyan:#00d9ff; --text:#d6e8f5; }
+    * { box-sizing:border-box; margin:0; padding:0; font-family:Arial,sans-serif; }
+    body { background:var(--navy); color:white; min-height:100vh; }
+    header { background:var(--panel); padding:20px 6%; display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid var(--cyan); }
+    .logo { color:var(--cyan); font-size:27px; font-weight:bold; }
+    header span { color:white; font-size:13px; }
+    button { cursor:pointer; border:none; border-radius:7px; padding:11px 18px; font-weight:bold; }
+    .primary { background:var(--cyan); color:var(--navy); }
+    .login-page { min-height:85vh; display:flex; justify-content:center; align-items:center; padding:25px; }
+    .login-box { background:var(--panel); padding:35px; width:100%; max-width:400px; border-radius:15px; text-align:center; box-shadow:0 0 25px #00d9ff33; }
+    .login-box h1 { color:var(--cyan); margin-bottom:12px; }
+    .login-box p { color:#b9c9da; margin:12px 0 22px; }
+    .login-box input { display:block; width:100%; padding:14px; margin:13px 0; border:1px solid #52708e; background:var(--navy); color:white; border-radius:7px; }
+    .login-box button { width:100%; margin-top:12px; }
+    #message { color:#ff8585; margin-top:12px; min-height:20px; }
+    .dashboard { display:none; }
+    .hero { padding:55px 7%; text-align:center; background:linear-gradient(120deg,#102b4c,#07556c); }
+    .hero h1 { color:var(--cyan); font-size:35px; margin-bottom:15px; }
+    .hero p { color:var(--text); line-height:1.7; }
+    nav { background:var(--panel); padding:15px; display:flex; justify-content:center; flex-wrap:wrap; gap:12px; }
+    nav button { background:transparent; color:white; border:1px solid var(--cyan); }
+    nav button:hover { background:var(--cyan); color:var(--navy); }
+    .container { padding:35px 7%; }
+    .section-title { color:var(--cyan); margin-bottom:22px; font-size:25px; }
+    .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:20px; }
+    .card { background:var(--panel); padding:23px; border-radius:12px; border:1px solid #244d70; transition:.3s; }
+    .card:hover { transform:translateY(-5px); border-color:var(--cyan); }
+    .card h3 { color:var(--cyan); margin-bottom:12px; }
+    .card p { color:#c5d5e5; line-height:1.6; margin-bottom:17px; }
+    .card a,.resource-link { color:var(--cyan); text-decoration:none; font-weight:bold; }
+    .card a:hover,.resource-link:hover { text-decoration:underline; }
+    .tutorial { background:var(--panel); padding:25px; border-radius:12px; margin-bottom:20px; line-height:1.8; }
+    .tutorial h3 { color:var(--cyan); margin-bottom:10px; }
+    .tutorial ul { padding-left:22px; }
+    .resource-link { display:inline-block; margin-top:12px; }
+    .hidden { display:none; }
+    pre { background:var(--navy); padding:15px; color:var(--cyan); overflow:auto; border-radius:7px; }
+    footer { text-align:center; background:var(--panel); padding:22px; color:#b9c9da; margin-top:30px; }
+    @media(max-width:600px){ header{padding:17px}.logo{font-size:21px}.hero h1{font-size:27px}.container{padding:25px 5%} }
+  </style>
+</head>
+<body>
+<header>
+  <div><div class="logo">ADITYA.IN</div><span>Student Learning Portal</span></div>
+  <button class="primary" id="logoutBtn" onclick="logout()" style="display:none">Logout</button>
+</header>
+
+<section class="login-page" id="loginPage">
+  <div class="login-box">
+    <h1>Welcome to Cyber Security</h1>
+    <p>Learn Cyber Security, Python, AI Tools &amp; Design Thinking</p>
+    <div id="loginFormPanel">
+      <h3>Student Login</h3>
+      <form onsubmit="login(event)">
+        <input id="username" type="text" placeholder="Enter your username" autocomplete="username" required>
+        <input id="password" type="password" placeholder="Enter your password" autocomplete="current-password" required>
+        <button class="primary" type="submit">Login to Website</button>
+      </form>
+      <p>New student? <a href="#" onclick="showSignup(event)" style="color:#00e5ff">Create account</a></p>
+    </div>
+    <div id="signupFormPanel" class="hidden">
+      <h3>Create Student Account</h3>
+      <form onsubmit="signup(event)">
+        <input id="newUsername" type="text" placeholder="Create a username" minlength="3" required>
+        <input id="newPassword" type="password" placeholder="Create a password" minlength="6" required>
+        <input id="confirmPassword" type="password" placeholder="Confirm your password" minlength="6" required>
+        <button class="primary" type="submit">Create Account</button>
+      </form>
+      <p>Already registered? <a href="#" onclick="showLogin(event)" style="color:#00e5ff">Back to login</a></p>
+    </div>
+    <div id="message" role="status"></div>
+    <p style="font-size:11px">Demo project: accounts are saved only in this browser.</p>
+  </div>
+</section>
+
+<main class="dashboard" id="dashboard">
+  <section class="hero"><h1>WELCOME TO CYBER SECURITY</h1><p>Welcome to Aditya.in Student Learning Portal.<br>Improve your knowledge, develop your skills and explore technology.</p><br><h3 id="welcomeStudent"></h3></section>
+  <nav>
+    <button onclick="showSection('home')">Home</button>
+    <button onclick="showSection('cyber')">Cyber Security</button>
+    <button onclick="showSection('python')">Python</button>
+    <button onclick="showSection('ai')">AI Tools</button>
+    <button onclick="showSection('design')">Design Thinking</button>
+  </nav>
+
+  <section class="container" id="home"><h2 class="section-title">Student Learning Dashboard</h2><div class="cards">
+    <article class="card"><h3>🔐 Cyber Security</h3><p>Learn cyber safety, privacy, phishing awareness and digital security.</p><a href="#" onclick="showSection('cyber')">Start Learning →</a></article>
+    <article class="card"><h3>🐍 Python Programming</h3><p>Learn variables, loops, functions and programming basics.</p><a href="#" onclick="showSection('python')">Start Learning →</a></article>
+    <article class="card"><h3>🤖 AI Tools</h3><p>Explore artificial intelligence, generative AI and useful tools.</p><a href="#" onclick="showSection('ai')">Explore AI →</a></article>
+    <article class="card"><h3>💡 Design Thinking</h3><p>Understand innovation, problem solving and creative thinking.</p><a href="#" onclick="showSection('design')">Start Learning →</a></article>
+  </div></section>
+
+  <section class="container hidden" id="cyber"><h2 class="section-title">🔐 Cyber Security Awareness</h2>
+    <div class="tutorial"><h3>Cyber Safety Basics</h3><ul><li>Use strong and unique passwords.</li><li>Never share OTPs or passwords.</li><li>Identify suspicious emails and links.</li><li>Enable two-factor authentication.</li><li>Keep software updated.</li></ul></div>
+    <div class="tutorial"><h3>Learning Resources</h3><a class="resource-link" href="https://www.cert-in.org.in/AwarenessBooklets.jsp" target="_blank">CERT-In Awareness Booklets →</a><br><a class="resource-link" href="https://www.isea.gov.in/" target="_blank">ISEA Security Awareness →</a></div>
+  </section>
+
+  <section class="container hidden" id="python"><h2 class="section-title">🐍 Python Programming Tutorials</h2>
+    <div class="tutorial"><h3>Python Introduction</h3><p>Python is used in AI, automation, data science and software development.</p><ul><li>Variables and data types</li><li>Operators</li><li>Conditional statements</li><li>Loops and functions</li><li>Lists, tuples and dictionaries</li></ul></div>
+    <div class="tutorial"><h3>Basic Python Program</h3><pre>a = 10
+b = 20
+result = a + b
+print("Addition =", result)</pre><p>Output: Addition = 30</p></div>
+    <div class="tutorial"><h3>Learning Resources</h3><a class="resource-link" href="https://docs.python.org/3/tutorial/" target="_blank">Official Python Tutorial →</a><br><a class="resource-link" href="https://www.w3schools.com/python/" target="_blank">W3Schools Python →</a></div>
+  </section>
+
+  <section class="container hidden" id="ai"><h2 class="section-title">🤖 Artificial Intelligence &amp; AI Tools</h2>
+    <div class="tutorial"><h3>Introduction to AI</h3><p>AI enables computer systems to perform tasks that normally require human intelligence.</p></div>
+    <div class="tutorial"><h3>Explore AI Tools</h3><div class="cards"><article class="card"><h3>ChatGPT</h3><p>AI learning and question-answer assistance.</p><a href="https://chatgpt.com/" target="_blank">Open ChatGPT →</a></article><article class="card"><h3>Google Gemini</h3><p>Explore AI assistance and learning.</p><a href="https://gemini.google.com/" target="_blank">Open Gemini →</a></article><article class="card"><h3>Microsoft Copilot</h3><p>Explore AI-powered productivity tools.</p><a href="https://copilot.microsoft.com/" target="_blank">Open Copilot →</a></article></div></div>
+  </section>
+
+  <section class="container hidden" id="design"><h2 class="section-title">💡 Design Thinking Tutorials</h2>
+    <div class="tutorial"><h3>Five Stages</h3><ul><li>Empathize – Understand users</li><li>Define – Identify the problem</li><li>Ideate – Generate ideas</li><li>Prototype – Build a simple model</li><li>Test – Improve the solution</li></ul></div>
+    <div class="tutorial"><h3>Resources</h3><a class="resource-link" href="https://designthinking.ideo.com/" target="_blank">IDEO Design Thinking →</a><br><a class="resource-link" href="https://designthinking.ideo.com/resources" target="_blank">IDEO Learning Resources →</a></div>
+  </section>
+
+  <footer><h3>ADITYA.IN</h3><p>Student Learning Portal | Learn • Practice • Grow</p><p>© 2026 Aditya.in. Educational Project.</p></footer>
+</main>
+
+<script>
+const KEY = "adityaStudentAccounts";
+function getAccounts(){ try{return JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){return{}} }
+function showSignup(e){e?.preventDefault();loginFormPanel.classList.add("hidden");signupFormPanel.classList.remove("hidden");message.textContent=""}
+function showLogin(e){e?.preventDefault();signupFormPanel.classList.add("hidden");loginFormPanel.classList.remove("hidden");message.textContent=""}
+function signup(e){e.preventDefault();const u=newUsername.value.trim(),p=newPassword.value,c=confirmPassword.value,m=message;const accounts=getAccounts();if(u.length<3){m.textContent="Username must contain at least 3 characters.";return}if(p.length<6){m.textContent="Password must contain at least 6 characters.";return}if(p!==c){m.textContent="Passwords do not match.";return}const k=u.toLowerCase();if(accounts[k]){m.textContent="That username is already registered.";return}accounts[k]={username:u,password:p};try{localStorage.setItem(KEY,JSON.stringify(accounts))}catch(e){m.textContent="This browser cannot save the account.";return}username.value=u;password.value="";newUsername.value="";newPassword.value="";confirmPassword.value="";showLogin();m.style.color="#8ff0a4";m.textContent="Account created successfully. Please log in."}
+function login(e){e.preventDefault();const u=username.value.trim(),p=password.value,accounts=getAccounts(),account=accounts[u.toLowerCase()],m=message;if(account&&account.password===p){loginPage.style.display="none";dashboard.style.display="block";logoutBtn.style.display="block";welcomeStudent.textContent="Welcome, "+account.username+"!";showSection("home")}else{m.style.color="#ff8585";m.textContent="Account not found or password is incorrect."}}
+function showSection(id){["home","cyber","python","ai","design"].forEach(x=>document.getElementById(x).classList.add("hidden"));document.getElementById(id).classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"})}
+function logout(){dashboard.style.display="none";loginPage.style.display="flex";logoutBtn.style.display="none";username.value="";password.value="";message.textContent="";showLogin()}
+</script>
+</body>
+</html>
